@@ -1,0 +1,44 @@
+:root {
+  color-scheme: light;
+  --ink: #182d2c;
+  --teal: #116b60;
+  --paper: #f6f4ed;
+  --line: #c8d3c7;
+  --gold: #e9b965;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+a { color: var(--teal); text-underline-offset: .22em; }
+a:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+.shell { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); padding-block: .9rem; }
+.site-header .shell, .brand, nav, footer { display: flex; align-items: center; gap: .85rem 1.25rem; flex-wrap: wrap; }
+.site-header .shell { justify-content: space-between; }
+.brand { color: var(--ink); font-weight: 750; text-decoration: none; gap: .75rem; }
+.brand img { border-radius: .6rem; }
+nav a { font-size: .95rem; font-weight: 620; }
+nav a[aria-current] { color: var(--ink); text-decoration-thickness: .14rem; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(2.6rem, 8vw, 6.8rem) 3.2rem; }
+h1, h2 { line-height: 1.14; letter-spacing: -.025em; }
+h1 { margin: .25em 0; font-size: clamp(2.3rem, 6vw, 4.65rem); line-height: 1.04; }
+.hero p { max-width: 39rem; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+.hero .platform, .hero .free { color: var(--teal); font-weight: 720; font-size: 1rem; }
+.worksheet { max-width: 28rem; width: 100%; padding: 1.25rem; background: var(--teal); border-radius: 1.4rem; box-shadow: 0 20px 45px #182d2c24; }
+.grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: .16rem; padding: .8rem; background: #fffdf6; border-radius: .9rem; font: 700 clamp(1rem, 3vw, 1.7rem)/1 ui-monospace, monospace; }
+.grid span { display: grid; place-items: center; aspect-ratio: 1; background: #f1f0e8; border-radius: .24rem; }
+.grid .found { background: var(--gold); }
+.features { display: grid; gap: 1.25rem; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 0 0 3rem; }
+.features > div { background: #fffdf8; padding: 1.4rem; border: 1px solid var(--line); border-radius: .85rem; }
+h2 { font-size: 1.38rem; margin: 0 0 .45rem; }
+.features p { margin: 0; }
+.reading { max-width: 46rem; padding-block: 3rem; }
+.reading section { margin-top: 2rem; }
+.reading p { margin: .45rem 0; overflow-wrap: anywhere; }
+.reading .intro { font-size: 1.18rem; }
+footer { border-top: 1px solid var(--line); padding-block: 1.35rem 2rem; font-size: .95rem; }
+@media (max-width: 44rem) {
+  .hero, .features { grid-template-columns: 1fr; }
+  .hero { gap: 1.5rem; }
+  .worksheet { max-width: 24rem; }
+  .grid { font-size: clamp(1rem, 6vw, 1.55rem); }
+}
